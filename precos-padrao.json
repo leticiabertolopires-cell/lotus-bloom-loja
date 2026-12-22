@@ -1,0 +1,71 @@
+{
+ "atualizado": "22/12/2026",
+ "produtos": {
+  "agendaA5": {
+   "essencial": 34.9,
+   "inclui": [],
+   "incluiTxt": [],
+   "luxo": 50.0,
+   "luxoInclui": [
+    "tassel",
+    "elastic",
+    "corner"
+   ],
+   "luxoTxt": [
+    "4 cantoneiras",
+    "elástico",
+    "tassel",
+    "passante",
+    "corrente",
+    "papel de seda"
+   ]
+  },
+  "cadernoA6": {
+   "essencial": 19.9,
+   "inclui": [],
+   "incluiTxt": [],
+   "luxo": null,
+   "luxoInclui": [],
+   "luxoTxt": []
+  },
+  "colegial": {
+   "essencial": 72.0,
+   "inclui": [
+    "corner",
+    "elastic",
+    "tassel"
+   ],
+   "incluiTxt": [
+    "4 cantoneiras",
+    "elástico",
+    "tassel",
+    "passante",
+    "corrente"
+   ],
+   "luxo": null,
+   "luxoInclui": [],
+   "luxoTxt": []
+  }
+ },
+ "adicionais": {},
+ "disponivel": {
+  "corner": true,
+  "elastic": true,
+  "tassel": true,
+  "charm": true
+ },
+ "wire": [
+  [
+   "1",
+   "Branco"
+  ],
+  [
+   "1.1/8",
+   "Dourado"
+  ],
+  [
+   "3/4",
+   "Branco"
+  ]
+ ]
+}
