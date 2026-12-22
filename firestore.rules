@@ -1,0 +1,69 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // TROQUE pelos e-mails do Google de quem pode abrir o painel.
+    function admin() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email in ['EMAIL_DO_BRUNO', 'EMAIL_DA_LETICIA'];
+    }
+    function texto(v, max) { return v is string && v.size() <= max; }
+
+    // Painel: só quem administra.
+    match /produtos/{id} { allow read, write: if admin(); }
+    match /insumos/{id} { allow read, write: if admin(); }
+    match /equipamentos/{id} { allow read, write: if admin(); }
+    match /config/{id} { allow read, write: if admin(); }
+
+    // Preços de venda e disponibilidade que a loja mostra.
+    match /vitrine/{id} {
+      allow get: if true;
+      allow list, write: if admin();
+    }
+
+    // Pedidos: qualquer pessoa envia, ninguém de fora lê.
+    match /pedidos/{id} {
+      allow read, update, delete: if admin();
+      allow create: if admin() || pedidoNovo(id, request.resource.data);
+    }
+    function pedidoNovo(id, d) {
+      return id.size() >= 16 && id.size() <= 40 && d.id == id
+        && d.keys().hasOnly(['id','num','client','phone','created','due','status','items','ship','disc','paid','notes','ded','loja','_u'])
+        && d.num == 0 && d.status == 'novo' && d.ship == 0 && d.disc == 0 && d.paid == 0 && d.ded == null
+        && texto(d.client, 120) && d.client.size() > 0 && texto(d.phone, 40) && texto(d.notes, 1500)
+        && texto(d.created, 10) && texto(d.due, 10) && d._u is number
+        && d.items is list && d.items.size() == 1
+        && d.items[0].keys().hasOnly(['pid','name','qty','price','acab','specs','det'])
+        && texto(d.items[0].name, 200) && d.items[0].qty is number && d.items[0].qty >= 1 && d.items[0].qty <= 500
+        && d.items[0].price is number && d.items[0].price >= 0 && d.items[0].price <= 5000
+        && (d.items[0].pid == null || texto(d.items[0].pid, 60)) && d.items[0].acab in ['essencial', 'luxo']
+        && d.items[0].specs == {} && d.items[0].det == ''
+        && d.loja.keys().hasOnly(['codigo','resumo','consulta','foto'])
+        && d.loja.codigo == id && d.loja.resumo is list && d.loja.resumo.size() <= 12
+        && d.loja.consulta is bool && d.loja.foto is bool;
+    }
+
+    // Imagem do caderno, enviada junto com o pedido.
+    match /fotos/{id} {
+      allow read, update, delete: if admin();
+      allow create: if admin() || (existsAfter(/databases/$(db)/documents/pedidos/$(id))
+        && !exists(/databases/$(db)/documents/pedidos/$(id))
+        && request.resource.data.keys().hasOnly(['id','img']) && request.resource.data.id == id
+        && texto(request.resource.data.img, 300000)
+        && request.resource.data.img.matches('data:image/jpeg;base64,.*'));
+    }
+
+    // Acompanhamento: abre com o código completo, sem nome nem telefone. Não dá para listar.
+    match /acompanhar/{id} {
+      allow get: if true;
+      allow list, update, delete: if admin();
+      allow create: if admin() || (existsAfter(/databases/$(db)/documents/pedidos/$(id))
+        && !exists(/databases/$(db)/documents/pedidos/$(id))
+        && request.resource.data.keys().hasOnly(['id','item','valor','consulta','resumo','data','status'])
+        && request.resource.data.id == id && request.resource.data.status == 'novo'
+        && texto(request.resource.data.item, 200) && texto(request.resource.data.data, 10)
+        && (request.resource.data.valor == null || request.resource.data.valor is number)
+        && request.resource.data.consulta is bool
+        && request.resource.data.resumo is list && request.resource.data.resumo.size() <= 12);
+    }
+  }
+}

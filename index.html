@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lotus Bloom · Papelaria personalizada</title>
+<meta name="description" content="Agendas, cadernos e lembrancinhas personalizadas, feitas à mão em Taquarituba. Monte o seu caderno em 3D e envie o pedido.">
+<link href="https://fonts.googleapis.com/css2?family=Corben:wght@700&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/loja.css"><link rel="icon" href="/img/logo.png"></head><body>
+<header><div class="bar">
+<div class="brand"><img class="float" src="/img/logo.png" alt="Logo Lotus Bloom"><div><b>Lotus Bloom</b><small>Ateliê Lotus, Taquarituba (SP)</small></div></div>
+<nav aria-label="Seções" id="nav"></nav>
+</div></header>
+<main>
+<section id="loja" class="on">
+<div class="scene" data-scene>
+ <div class="wrap hero">
+  <div><p class="muted" id="hello"></p><h1>Papelaria com<br><span>o seu nome</span></h1>
+  <p>Agendas, cadernos, blocos, cadernetas, calendários e lembrancinhas <b>personalizados com nome e arte própria</b>, feitos à mão em Taquarituba (SP), com retirada gratuita na cidade.</p>
+  <p class="pills"><button class="primary" data-go="montar">Monte seu caderno</button><button data-rola="linhas">Ver os produtos</button></p></div>
+  <button class="arch" id="arch" aria-label="Ver a logo desabrochar de novo"><img class="night" src="/img/ceu.jpg" alt=""><span class="bloom" id="bloom"><img src="/img/logo.png" alt="Lótus sobre um livro aberto"><img src="/img/logo.png" alt=""><img src="/img/logo.png" alt=""></span></button>
+ </div>
+</div>
+<div class="wrap grid">
+ <div class="card t1 rv"><div class="big"><span data-count="5">5</span> <small>por semana</small></div>peças feitas à mão, uma a uma<div class="cap" id="cap"><i></i><i></i><i></i><i></i><i></i></div></div>
+ <div class="card t2 rv"><div class="big">Nome e arte</div>personalização própria, sem personagens licenciados</div>
+ <div class="card t3 rv"><div class="big"><span data-count="50">50</span>%</div>de sinal via Pix para confirmar a encomenda</div>
+ <div class="card t1 rv"><div class="big">Grátis</div>retirada da peça pronta em Taquarituba (SP)</div>
+</div>
+<div data-divider></div>
+<div class="wrap center" id="linhas"><h2>Destaques <span>da semana</span></h2><p class="muted">Os preços abaixo são de partida: o valor final depende da configuração e é fechado na conversa, antes de qualquer sinal.</p><div class="grid" id="products"></div></div>
+<div class="wrap"><div class="faixa">
+ <div><h2>Monte seu caderno <span>em 3D</span></h2><p>Escolha tamanho, capa, miolo e acabamento, veja o caderno girar na tela e envie o pedido com o valor na hora.</p><p class="pills"><button class="primary" data-go="montar">Abrir o montador</button></p></div>
+ <img src="/img/caderno.jpg" alt="Agenda A5 com capa de girassóis, elástico, cantoneiras e tassel" loading="lazy">
+</div></div>
+<div data-divider></div>
+<div class="wrap" id="agenda"><h2>Agenda 2027: um ano inteiro, <span>do seu jeito</span></h2><p>Três níveis de personalização. A diferença é quanta da estrutura você quer decidir.</p>
+ <div class="grid">
+  <div class="card rv"><h3>Essencial</h3><p>A estrutura funcional pronta, com personalização mais objetiva: capa com seu nome e o miolo organizado.</p><p><button data-monta="0">Quero a Essencial</button></p></div>
+  <div class="card t2 rv"><h3>Sob Medida</h3><p>Você adapta elementos e características da agenda à sua rotina: o que entra, o que sai e como cada parte se organiza.</p><p><button data-pick="Agenda 2027 Sob Medida">Quero a Sob Medida</button></p></div>
+  <div class="card rv"><h3>Do Zero</h3><p>Um produto desenvolvido desde a concepção, com liberdade de estrutura, identidade e elementos internos.</p><p><button data-pick="Agenda 2027 Do Zero">Quero a Do Zero</button></p></div>
+ </div>
+ <p><b>Dentro dela:</b> identificação e saúde, acessos e segurança, planejamento estratégico anual, gestão financeira mensal, resumo mensal e inspiração, visão prática diária.</p>
+</div>
+<div data-divider></div>
+<div class="wrap"><h2>Uma pessoa, uma mesa, <span>cinco peças por semana</span></h2>
+<p>Sou a <b>Leticia</b>, de Taquarituba, no interior de São Paulo. O Ateliê Lotus é um ateliê de uma pessoa só: eu desenho, imprimo, corto, encaderno e embalo cada peça.</p>
+<p>A produção é de cerca de cinco peças por semana. Quando a semana lota, a encomenda entra na fila da seguinte.</p>
+<h2 style="margin-top:36px">Como <span>encomendar</span></h2><div class="path" id="path"><button>1. Monte</button><button>2. Envie</button><button>3. Confirme</button><button>4. Retire</button></div><p class="card" id="stepText"></p></div>
+<div data-divider></div>
+<div class="wrap" id="outras"><h2>Outras <span>peças</span></h2><p class="muted">Bloco, caderneta, calendário, lembrancinha ou uma agenda desenhada do zero. O valor é fechado na conversa, antes de qualquer sinal.</p>
+<div class="two"><form id="fOutras">
+ <label id="lPeca">1. Qual peça?</label><div class="pills" id="pieces" role="group" aria-labelledby="lPeca"></div>
+ <label for="name">2. Nome na capa</label><input id="name" maxlength="28" placeholder="Ex.: Marina">
+ <label id="lCor">3. Cor da capa</label><div class="pills" id="colors" role="group" aria-labelledby="lCor"></div><p class="muted" id="colorName"></p>
+ <label for="theme">4. Tema ou observação (opcional)</label><textarea id="theme" maxlength="200" placeholder="Ex.: tema praia, é para presente"></textarea>
+ <label for="oCliente">5. Seu nome</label><input id="oCliente" maxlength="60" required autocomplete="name">
+ <label for="oFone">6. Seu WhatsApp (opcional)</label><input id="oFone" maxlength="20" inputmode="tel" autocomplete="tel">
+ <p class="pills" style="margin-top:16px"><button class="primary">Enviar pedido ao ateliê</button></p>
+</form><div><div id="cover"><img class="float" src="/img/logo.png" alt=""><b id="cvPiece"></b><div id="cvName"></div><small>Lotus Bloom</small></div><p class="muted center">Prévia ilustrativa. A arte final é desenhada para a sua peça.</p></div></div></div>
+</section>
+
+<section id="montar"><h2 class="oculto">Monte seu caderno</h2><iframe id="quadro" title="Montador de caderno em 3D"></iframe></section>
+
+<section id="recebido"><div class="wrap estreito center"><img src="/img/logo.png" alt="" width="150"><h2>Pedido <span>recebido</span></h2>
+ <p>Este é o seu código de acompanhamento:</p><p class="codigo" id="rCod"></p>
+ <p id="rTxt"></p><p class="pills meio"><button class="primary" id="rVer">Acompanhar o pedido</button><button id="rCopia">Copiar o código</button><button data-go="loja">Voltar para a loja</button></p><p role="status" id="rMsg"></p></div></section>
+
+<section id="acompanhar"><div class="wrap estreito"><h2>Acompanhar <span>meu pedido</span></h2><p>Digite o código que apareceu quando você enviou o pedido.</p>
+ <form class="busca" id="fBusca"><input id="bCod" aria-label="Código do pedido" placeholder="Ex.: LB-2212-A7K" maxlength="24" required autocapitalize="characters"><button class="primary">Buscar</button></form>
+ <p class="muted">Para testar, use o código de exemplo <button class="liga" id="bEx" type="button"></button>.</p><div id="bRes" aria-live="polite"></div></div></section>
+
+<section id="entrar"><div class="wrap estreito center"><img src="/img/logo.png" alt="" width="120"><h2>Área <span>do ateliê</span></h2><p>Aqui você e a Leticia cuidam dos pedidos, dos preços e do estoque.</p>
+ <p class="pills meio"><button class="primary" id="bEntrar">Entrar com o Google</button></p><p role="status" id="eMsg"></p></div></section>
+
+<section id="identidade"><div class="wrap center">
+ <p class="muted">IDENTIDADE VISUAL</p><p><img class="word" src="/img/assinatura.png" alt="lotus ateliê" style="max-width:min(420px,90%)"></p>
+ <p>Lilás, clara e organizada: elegância editorial no sistema, caráter artesanal no detalhe e a logo real como assinatura.</p>
+ <div class="grid"><div class="card rv"><img class="float" src="/img/logo.png" alt="Logo" style="max-width:220px;width:100%"><h3>Símbolo</h3>Lótus sobre livro aberto</div><div class="card rv"><img src="/img/ceu.jpg" alt="Céu noturno" style="width:100%;border-radius:18px"><h3>Céu da marca</h3>Ameixa, lua e nuvens</div><div class="card rv" style="background:var(--ameixa);color:var(--papel)"><img src="/img/assinatura-clara.png" alt="lotus ateliê" style="width:100%"><p>Versão para fundo escuro</p></div></div>
+ <h2 style="margin-top:32px">Paleta</h2><p class="muted">Toque numa cor para copiar o código.</p><div class="grid" id="palette"></div><p role="status" id="palMsg"></p>
+ <h2 style="margin-top:32px">Tipografia</h2><div class="grid"><div class="card rv"><div style="font:700 3rem Corben,serif">lotus</div>Corben Bold, só na assinatura</div><div class="card rv"><div class="big">Montserrat</div>Títulos e interface, em pesos. Nenhuma fonte cursiva.</div></div>
+ <h2 style="margin-top:32px">Regras</h2><div class="grid"><div class="card t1 rv">Não redesenhar nem recolorir a logo.</div><div class="card t2 rv">Ameixa não vira fundo grande no modo Dia.</div><div class="card t3 rv">Sem corações, doodles, sparkle ou gradientes exagerados.</div></div>
+</div></section>
+
+<section id="painel"><h2 class="oculto">Painel do ateliê</h2><div id="importa" class="wrap" hidden><div class="card"><h3>O painel está vazio</h3><p>Escolha o arquivo <b>dados-do-atelie.json</b> para trazer seus pedidos, preços e estoque.</p><p class="pills"><label class="btn primary" style="margin:0">Importar meus dados<input type="file" id="impDados" accept="application/json,.json" hidden></label></p><p role="status" id="impMsg"></p></div></div><iframe id="gestao" title="Painel do ateliê: pedidos, preços e estoque"></iframe></section>
+
+<section id="planner">
+<div class="scene" data-scene><div class="wrap"><h2 id="greet"></h2><p id="bloomCount"></p></div></div>
+<div class="wrap">
+ <p class="muted" data-storage></p>
+ <div class="tabs" data-tabs><button data-pane="p-hoje">Hoje</button><button data-pane="p-sem">Semana</button><button data-pane="p-lei">Leitura</button><button data-pane="p-equ">Equilíbrio</button><button data-pane="p-pro">Progresso</button><button data-pane="p-res">Respirar</button><button data-pane="p-dia">Diário</button><button data-pane="p-con">Conteúdo</button></div>
+ <div class="pane" id="p-hoje">
+  <h3>Jardim de hábitos</h3><form class="pills" data-add="habits"><input name="nome" placeholder="Plantar um hábito (ex.: ler 10 páginas)" required style="flex:1;min-width:200px"><button class="primary">Plantar</button></form><div class="habits" id="garden"></div>
+  <div class="grid"><div class="card center"><h3>Água</h3><button class="glass" id="glass" aria-label="Adicionar um copo"><span class="water" id="water"></span></button><p><b id="cups"></b></p><button id="less">Tirar um copo</button><label for="goal">Meta de copos</label><input id="goal" type="number" min="1" max="20"></div>
+  <div class="card center"><h3>Sono</h3><svg id="arc" viewBox="0 0 300 180" role="slider" tabindex="0" aria-label="Horas de sono" aria-valuemin="0" aria-valuemax="12"><rect id="night" width="300" height="180" rx="18"/><g fill="#f7f3ec"><circle cx="40" cy="30" r="1.5"/><circle cx="110" cy="20" r="1"/><circle cx="220" cy="34" r="1.5"/><circle cx="265" cy="70" r="1"/></g><path d="M30 140A120 110 0 0 1 270 140" fill="none" stroke="#beaedb" stroke-width="4" stroke-dasharray="3 8" stroke-linecap="round"/><path d="M0 150Q80 120 160 148T300 140V180H0Z" fill="#75619d"/><g id="moon"><circle r="24" fill="transparent"/><path d="M4-15A16 16 0 1 0 15 7A13 13 0 0 1 4-15Z" fill="#eedaa5"/></g><text x="30" y="170" fill="#f7f3ec" font-size="11" text-anchor="middle">dormir</text><text x="270" y="170" fill="#f7f3ec" font-size="11" text-anchor="middle">acordar</text></svg><p><b id="hours"></b></p></div></div>
+ </div>
+ <div class="pane" id="p-sem"><h3>Prioridades da semana</h3><div id="week"></div></div>
+ <div class="pane" id="p-lei"><form class="pills" data-add="books"><input name="titulo" placeholder="Título do livro" required style="flex:1;min-width:200px"><button class="primary">Pôr na estante</button></form><div class="shelf" id="shelf"></div><p class="muted">Toque num livro para marcar mais 25% de leitura.</p></div>
+ <div class="pane" id="p-equ"><div class="two"><svg id="rings" viewBox="0 0 220 220" style="width:100%;max-width:320px;margin:auto"></svg><div id="sliders"></div></div></div>
+ <div class="pane" id="p-pro"><h3 id="lvl"></h3><div class="xp"><i id="xpbar"></i></div><p class="muted">Cada hábito cumprido vale 10 XP. 50 XP por nível.</p><svg id="tree" viewBox="0 0 300 220" style="width:100%;max-width:420px;display:block;margin:auto"></svg></div>
+ <div class="pane center" id="p-res"><div class="breath" id="breath"></div><h3 id="phase" role="status">Quando quiser, comece.</h3><button class="primary" id="breathe">Começar</button></div>
+ <div class="pane" id="p-dia"><label for="diary">Como estou de verdade?</label><textarea id="diary" rows="6"></textarea><label>Energia de hoje</label><div class="pills" id="energy"></div></div>
+ <div class="pane" id="p-con"><h3>Ideias de conteúdo</h3><form class="form" data-add="posts"><input name="texto" placeholder="Ideia de post" required><input name="data" type="date" aria-label="Data"><button class="primary">Guardar</button></form><div id="l-posts"></div>
+  <h3 style="margin-top:28px">Backup do planner</h3><p class="pills"><button id="export">Copiar backup</button><label class="btn" style="margin:0">Importar backup<input type="file" id="import" accept="application/json" hidden></label></p><p role="status" id="bkMsg"></p></div>
+</div></section>
+</main>
+<footer id="rodape"><div class="wrap center"><img src="/img/logo.png" alt="" style="width:90px"><p><b>Lotus Bloom · Ateliê Lotus</b></p><p>Papelaria artesanal personalizada, feita à mão em Taquarituba (SP).<br>Instagram @atelielotusbloom · Sinal de 50% via Pix · Retirada gratuita.</p><p class="muted">Preços de partida<span id="pData"></span>. Confira o valor final na encomenda.</p></div></footer>
+<script type="module" src="/src/main.js"></script>
+</body></html>
