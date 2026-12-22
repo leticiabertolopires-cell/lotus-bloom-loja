@@ -1,0 +1,9 @@
+/* Deixa o montador com a mesma cara da loja: ameixa, lavanda, milho e só Montserrat na interface. */
+:root{--plum:#3f2a52;--plum2:#64508c;--gold:#d4a84b;--cream:#f4eef9;--ink:#3a2d34;--muted:#75648a;--ui-line:#e2d9ef}
+.panel .brand{display:none}
+.panel-scroll{padding-top:18px}
+h2{font-size:19px;font-weight:700}
+.cat-top h1,.cat h2,.cat h3{font-family:Montserrat,system-ui,sans-serif;font-weight:700}
+.cta,.btn{border-radius:99px}
+a.btn{display:block;text-align:center;text-decoration:none}
+@media(max-width:900px){.badge,.hint{display:none}}

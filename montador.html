@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte seu caderno · Lotus Bloom</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cinzel+Decorative:wght@400;700&family=Montserrat:wght@400;500;600&family=Parisienne&family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#4a1f45; --plum2:#6b2f5f; --gold:#c9a24d; --cream:#faf6f1; --ink:#2b1a2d; --muted:#85738a; --ui-line:#e9dfed;
+  --paper:#fffdf9; --cover:#6b2f5f; --ring:#d4a94a; --pitch:25.33px;
+  --line:rgba(110,95,150,.30); --dot:rgba(110,95,150,.55);
+  --rc:10px; --rp:7px; --elastic:#2a2a30; --corner:#d4a94a; --ribbon:#d98ba8; --edge:#d4a94a;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+
+.app{display:grid;grid-template-columns:420px 1fr;height:100vh}
+
+/* ---------- painel ---------- */
+.panel{display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--ui-line);min-height:0}
+.panel-scroll{flex:1;overflow:auto;padding:26px 26px 10px}
+.brand{text-align:center;margin-bottom:18px}
+.logo{font-family:"Cinzel Decorative",serif;font-weight:700;font-size:22px;color:var(--plum);letter-spacing:.04em}
+.tag{font-family:Parisienne,cursive;font-size:22px;color:var(--gold);margin-top:-2px}
+
+.stepper{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:6px 0 20px}
+.stepper button{border:0;background:#f4eef6;border-radius:12px;padding:7px 2px 6px;font-size:9.5px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;transition:.2s;letter-spacing:.01em}
+.stepper button b{width:20px;height:20px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:10.5px;color:var(--plum2)}
+.stepper button.on{background:var(--plum);color:#fff}
+.stepper button.on b{background:var(--gold);color:var(--plum)}
+.stepper button.done b{background:var(--plum2);color:#fff}
+
+.step{display:none;animation:fade .35s ease}
+.step.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:15px;margin:0 0 4px;color:var(--plum)}
+.lead{font-size:12.5px;color:var(--muted);line-height:1.5;margin:0 0 14px}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;display:block}
+
+/* upload */
+.drop{display:block;position:relative;border:2px dashed #d6c4dc;border-radius:16px;background:#fbf8fc;padding:18px;text-align:center;cursor:pointer;transition:.2s;min-height:128px}
+.drop:hover,.drop.over{border-color:var(--plum2);background:#f5edf8}
+.drop>div{display:none}
+.drop.st-idle .drop-idle,.drop.st-busy .drop-busy,.drop.st-done .drop-done{display:block}
+.drop-idle svg{width:34px;height:34px;color:var(--plum2);margin-bottom:6px}
+.drop-idle b{display:block;font-size:13px;color:var(--plum)}
+.drop-idle small{font-size:11.5px;color:var(--muted)}
+.drop-busy{padding-top:22px;font-size:12.5px;color:var(--plum)}
+.bar{height:6px;background:#eadff0;border-radius:6px;margin:12px 8px 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--plum2),var(--gold));border-radius:6px}
+.drop-done{display:none;text-align:left}
+.drop.st-done .drop-done{display:flex;gap:12px;align-items:center}
+.drop-done img{width:56px;height:76px;object-fit:cover;border-radius:4px 8px 8px 4px;box-shadow:0 3px 10px rgba(60,20,60,.25)}
+.drop-done b{font-size:12.5px;display:block;word-break:break-all}
+.drop-done small{color:#4d8a63;font-size:11.5px}
+.row{display:flex;gap:8px;margin-top:10px}
+.btn{border:1px solid var(--ui-line);background:#fff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:500;color:var(--plum);transition:.15s}
+.btn:hover{background:#f7f1f9;border-color:#d9c6df}
+.btn.grow{flex:1}
+
+.seg{display:flex;background:#f4eef6;border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;border-radius:8px;padding:7px 6px;font-size:12px;font-weight:500;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--plum);box-shadow:0 1px 4px rgba(70,30,70,.15)}
+
+.swatches{display:flex;flex-wrap:wrap;gap:9px}
+.sw-btn{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d9cdde;padding:0;transition:.15s}
+.sw-btn:hover{transform:scale(1.08)}
+.sw-btn.on{box-shadow:0 0 0 2px var(--plum2)}
+.sw-btn.paper{border-radius:8px;width:62px;height:30px;font-size:10px;font-weight:600;color:#6a5a6e;display:grid;place-items:center}
+
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chip{border:1.5px solid var(--ui-line);background:#fff;border-radius:12px;padding:8px 6px 7px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:500;transition:.15s}
+.chip:hover{border-color:#cfb7d8}
+.chip.on{border-color:var(--plum2);background:#f8f1fa;color:var(--plum)}
+.chip .sw{width:46px;height:46px;border-radius:4px;border:1px solid #e4dae8}
+
+.check{display:flex;gap:8px;align-items:center;font-size:12.5px;margin:12px 0 0;cursor:pointer}
+.check input{accent-color:var(--plum2);width:16px;height:16px}
+
+.pager{display:flex;align-items:center;justify-content:space-between;background:#f8f3fa;border-radius:12px;padding:8px 10px;margin-top:6px}
+.pager button{width:34px;height:34px;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 4px rgba(70,30,70,.18);font-size:15px;color:var(--plum)}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager div{text-align:center;font-size:12.5px;font-weight:600;color:var(--plum)}
+.pager small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+
+.summary{margin-top:18px;border:1px solid var(--ui-line);border-radius:14px;padding:12px 14px;background:#fdfbfe}
+.summary h3{font-size:12px;margin:0 0 8px;color:var(--plum);letter-spacing:.06em;text-transform:uppercase}
+.summary dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:12.5px}
+.summary dt{color:var(--muted)}
+.summary dd{margin:0;font-weight:500;text-align:right}
+
+.foot{display:flex;gap:10px;padding:14px 26px 20px;border-top:1px solid var(--ui-line);background:#fff}
+.foot .btn{padding:12px 16px}
+.cta{flex:1;border:0;background:var(--plum);color:#fff;border-radius:12px;padding:12px 16px;font-weight:600;font-size:13px;transition:.2s}
+.cta:hover{background:var(--plum2)}
+.cta.gold{background:var(--gold);color:var(--plum)}
+
+/* ---------- palco 3D ---------- */
+.stage{position:relative;overflow:hidden;min-height:0;cursor:grab;touch-action:none;user-select:none;
+  background:radial-gradient(ellipse at 50% 38%,#fff 0%,#f4ebf6 45%,#e6d8ec 100%)}
+.stage.dragging{cursor:grabbing}
+.floor{position:absolute;left:50%;bottom:9%;width:52%;height:34px;transform:translateX(-50%);
+  background:radial-gradient(ellipse at center,rgba(60,20,60,.30),transparent 68%);filter:blur(6px);pointer-events:none}
+.scene{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 45%}
+.rot{position:absolute;left:50%;top:48%;width:0;height:0;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.5,.05,.25,1)}
+.stage.dragging .rot{transition:none}
+.shift{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform:translateX(-140px);transition:transform 1.1s cubic-bezier(.5,.05,.25,1)}
+
+.part{position:absolute;left:0;transform-style:preserve-3d}
+.back{top:-190px;width:280px;height:380px;transform:translateZ(-18px)}
+.bk-in{border-radius:2px var(--rc) var(--rc) 2px;background:#f1e6f4;background:color-mix(in srgb,var(--cover) 22%,#fff)}
+.bk-out{transform:rotateY(180deg);border-radius:var(--rc) 2px 2px var(--rc);background-color:var(--cover);background-position:center;background-repeat:no-repeat}
+.bk-out::after{content:"";position:absolute;inset:0;background:linear-gradient(245deg,rgba(255,255,255,.16),transparent 45%,rgba(0,0,0,.16));pointer-events:none}
+.bk-out .strip{left:36px}
+.bk-out .cn{right:auto;left:0}
+.bk-out .cn.tr{clip-path:polygon(0 0,100% 0,0 100%)}
+.bk-out .cn.br{clip-path:polygon(0 0,0 100%,100% 100%)}
+.spine{top:-190px;width:36px;height:380px;transform-origin:left center;transform:translateZ(-18px) rotateY(-90deg);background:var(--cover)}
+.spine::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.14) 50%,rgba(0,0,0,.30))}
+.edge{background:#fff}
+.fore{left:272px;top:-184px;width:36px;height:368px;transform-origin:left center;transform:translateZ(18px) rotateY(90deg);
+  background:repeating-linear-gradient(90deg,var(--paper) 0 2px,#d8cfc4 2px 3px)}
+.top{top:-184px;width:272px;height:36px;transform-origin:center top;transform:translateZ(18px) rotateX(-90deg);
+  background:repeating-linear-gradient(180deg,var(--paper) 0 2px,#d8cfc4 2px 3px)}
+.bot{top:184px;width:272px;height:36px;transform-origin:center top;transform:translateZ(18px) rotateX(-90deg);
+  background:repeating-linear-gradient(180deg,var(--paper) 0 2px,#cfc5ba 2px 3px)}
+
+.blockface{top:-184px;width:272px;height:368px;transform:translateZ(12px);border-radius:2px var(--rp) var(--rp) 2px;overflow:hidden}
+.leaf{top:-184px;width:272px;height:368px;transform-origin:left center;transition:transform .95s cubic-bezier(.5,.05,.25,1)}
+.cover{top:-190px;width:280px;height:380px;transform-origin:left center;transition:transform 1.1s cubic-bezier(.5,.05,.25,1)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px var(--rp) var(--rp) 2px;overflow:hidden}
+.lb{transform:rotateY(180deg);border-radius:var(--rp) 2px 2px var(--rp)}
+
+.cf{background-color:var(--cover);background-position:center;background-repeat:no-repeat;border-radius:2px var(--rc) var(--rc) 2px}
+.cf::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 38%,rgba(0,0,0,.15));pointer-events:none}
+.cf::before{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;z-index:2;background:linear-gradient(90deg,rgba(0,0,0,.34),rgba(255,255,255,.13) 55%,transparent)}
+.cover-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#e7cf93;text-align:center}
+.cover-label span{font-family:"Cinzel Decorative",serif;font-size:24px;font-weight:700;letter-spacing:.05em;border-top:1px solid #e7cf93aa;border-bottom:1px solid #e7cf93aa;padding:12px 18px}
+.cover-label small{font-family:Parisienne,cursive;font-size:20px;opacity:.9}
+.cf.has-img .cover-label,.cf.has-name .cover-label{display:none}
+.cname{display:none;position:absolute;left:14px;right:50px;top:40px;z-index:1;text-align:center;pointer-events:none}
+.cname.on{display:block}
+.cname .ini{display:block;font:600 186px/1 Cinzel,serif;color:color-mix(in srgb,var(--cover) 62%,#000);opacity:.85}
+.cname .nm{position:absolute;left:-6px;right:-6px;top:84px;font:50px/1 Parisienne,cursive;color:var(--nmcol,#fff);text-shadow:0 1px 3px rgba(0,0,0,.25);white-space:nowrap}
+.cname.noini .nm{top:120px}
+.pg .yr{font:700 30px Montserrat,sans-serif;color:#e08a1e;letter-spacing:.02em;margin-top:6px}
+.pg .hrt{color:#e48a9b;font-size:10px;margin-top:6px}
+.pg .who{background:#f7efb4;border-radius:10px;padding:16px 12px 20px;margin:6px 4px 4px;flex:none}
+.pg .who span{font:500 8px Montserrat,sans-serif;color:#8a7a5a}
+.cb{transform:rotateY(180deg);border-radius:var(--rp) 2px 2px var(--rp);background:#f1e6f4;background:color-mix(in srgb,var(--cover) 22%,#fff)}
+.cb::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,0,0,.16),transparent 26%)}
+
+/* páginas */
+.page{background-color:var(--paper)}
+.shade{position:absolute;left:0;top:0;bottom:0;width:24px;background:linear-gradient(90deg,rgba(0,0,0,.15),transparent);pointer-events:none}
+.lb .shade{left:auto;right:0;transform:scaleX(-1)}
+.num{position:absolute;bottom:11px;right:16px;font:500 10px Montserrat,sans-serif;color:#9a8aa0}
+.lb .num{right:auto;left:16px}
+.holes{position:absolute;top:0;bottom:0;left:-1px;width:10px;pointer-events:none;
+  background:radial-gradient(circle at 5px 50%,rgba(40,20,45,.62) 0 2.2px,transparent 3.1px) 0 0/10px var(--pitch) repeat-y}
+.leaf .holes{background-position:0 -6px}
+.lb .holes,.cb .holes{left:auto;right:-1px}
+.pat-liso{background-image:none}
+.pat-pautado{background-image:repeating-linear-gradient(to bottom,transparent 0 21px,var(--line) 21px 22px);background-position:0 40px;background-repeat:repeat-x}
+.pat-quadriculado{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:16px 16px;background-position:8px 8px}
+.pat-pontilhado{background-image:radial-gradient(circle,var(--dot) 1.1px,transparent 1.7px);background-size:16px 16px;background-position:8px 8px}
+.pat-semanal{background-image:linear-gradient(to bottom,transparent calc(100% - 1px),var(--line) 0);background-size:100% calc((100% - 34px)/7);background-position:0 34px;background-repeat:repeat-y}
+
+/* argolas */
+.rings{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.ring{position:absolute;left:-17px;width:34px;height:44px;transform:rotateX(90deg);transform-style:preserve-3d}
+.ring.disc{left:-12px;width:20px;height:42px}
+.ly{position:absolute;inset:0;display:block}
+.wire .ly{border:3px solid var(--ring);border-radius:50%}
+.disc .ly{border-radius:10px;background:radial-gradient(ellipse at 30% 30%,rgba(255,255,255,.55),transparent 55%),var(--ring)}
+.ly.edge{filter:brightness(.78)}
+
+
+/* tamanho */
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.size{border:1.5px solid var(--ui-line);background:#fff;border-radius:12px;padding:10px 6px 9px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px;font-weight:600;transition:.15s;color:var(--plum)}
+.size:hover{border-color:#cfb7d8}
+.size.on{border-color:var(--plum2);background:#f8f1fa}
+.size small{font-weight:400;color:var(--muted);font-size:10.5px}
+.size .sil{display:flex;align-items:flex-end;height:50px}
+.size .sil i{display:block;border:1.5px solid var(--plum2);border-radius:2px 4px 4px 2px;background:#fff}
+.size.on .sil i{background:#efe0f3}
+.size .from{font-size:10.5px;color:var(--plum2);font-weight:500}
+
+/* acabamentos */
+.grp{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px;display:flex;justify-content:space-between}
+.grp:first-of-type{margin-top:4px}
+.opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--ui-line);border-radius:12px;padding:9px 12px;margin-bottom:6px;cursor:pointer;background:#fff;transition:.15s}
+.opt:hover{border-color:#cfb7d8}
+.opt.on{border-color:var(--plum2);background:#f8f1fa}
+.opt input{accent-color:var(--plum2);width:16px;height:16px;flex:none}
+.opt div{flex:1;font-size:12.5px;font-weight:600;color:var(--plum)}
+.opt small{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:1px}
+.opt em{font-style:normal;font-size:11.5px;color:var(--plum2);font-weight:600;white-space:nowrap}
+.sub{display:none;margin:-2px 0 8px 10px;padding:6px 0 2px 14px;border-left:2px solid var(--ui-line)}
+.opt.on+.sub{display:block}
+.sub .swatches{gap:8px}
+.sub .sw-btn{width:26px;height:26px}
+.star{color:var(--gold)}
+.note{font-size:11.5px;color:var(--muted);line-height:1.5;margin:10px 0 0}
+
+/* orçamento */
+.quote{border:1px solid var(--ui-line);border-radius:14px;background:#fdfbfe;padding:12px 14px}
+.quote .qh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.quote .qh b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--plum)}
+.quote .qh span{font-size:11px;color:var(--muted)}
+.quote .ln{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;padding:5px 0;border-bottom:1px dashed #eadff0}
+.quote .ln>span:first-child{color:var(--ink)}
+.quote .ln small{display:block;color:var(--muted);font-size:11px}
+.quote .ln>span:last-child{font-weight:600;white-space:nowrap}
+.quote .tot{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 2px;font-weight:600;color:var(--plum)}
+.quote .tot span:last-child{font-size:20px}
+.quote .meta{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.field{display:block;width:100%;border:1.5px solid var(--ui-line);border-radius:10px;padding:10px 12px;font:inherit;font-size:13px;margin-bottom:8px;background:#fff;color:var(--ink);resize:vertical}
+.field:focus{outline:none;border-color:var(--plum2)}
+a.cta,.btn.block{display:block;width:100%;text-align:center;text-decoration:none;margin-top:6px}
+a.cta{flex:none;padding:13px 16px}
+
+.totalbar{display:flex;justify-content:space-between;align-items:center;padding:10px 26px;background:#faf5fc;border-top:1px solid var(--ui-line)}
+.totalbar span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.totalbar small{display:block;text-transform:none;letter-spacing:0;font-size:10.5px}
+.totalbar b{font-size:19px;color:var(--plum)}
+
+/* detalhes 3D de acabamento */
+.strip{display:none;position:absolute;top:0;bottom:0;left:235px;width:9px;z-index:1;background:var(--elastic);
+  box-shadow:0 0 5px rgba(0,0,0,.4),inset 1px 0 rgba(255,255,255,.25),inset -1px 0 rgba(0,0,0,.25)}
+.f-elastic .strip{display:block}
+.cn{display:none;position:absolute;width:34px;height:34px;z-index:1;right:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.7),transparent 48%,rgba(0,0,0,.28)),var(--corner)}
+.cn.tr{top:0;clip-path:polygon(0 0,100% 0,100% 100%)}
+.cn.br{bottom:0;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.f-corner .cn{display:block}
+.ribbon{display:none;top:184px;left:170px;width:7px;height:42px;background:var(--ribbon);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)}
+.f-ribbon .ribbon{display:block}
+.f-edge .fore{background:repeating-linear-gradient(90deg,var(--edge) 0 2px,color-mix(in srgb,var(--edge) 68%,#000) 2px 3px)}
+.f-edge .top,.f-edge .bot{background:repeating-linear-gradient(180deg,var(--edge) 0 2px,color-mix(in srgb,var(--edge) 68%,#000) 2px 3px)}
+.sizecap{position:absolute;left:50%;top:16px;transform:translateX(-50%);font-size:11px;color:var(--muted);background:#ffffffb8;padding:6px 12px;border-radius:999px;pointer-events:none}
+
+
+/* miolos prontos */
+.tpls{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tpl{border:1.5px solid var(--ui-line);border-radius:12px;background:#fff;padding:9px 8px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;transition:.15s}
+.tpl:hover{border-color:#cfb7d8}
+.tpl.on{border-color:var(--plum2);background:#f8f1fa}
+.tpl .th{position:relative;width:104px;height:141px;overflow:hidden;border:1px solid #e4dae8;border-radius:2px 5px 5px 2px;margin-bottom:4px;box-shadow:0 2px 8px rgba(70,30,70,.12);background-color:var(--paper)}
+.tpl .th .in{position:absolute;left:0;top:0;width:272px;height:368px;transform:scale(.382);transform-origin:0 0}
+.tpl b{font-size:12.5px;color:var(--plum)}
+.tpl small{font-size:10.5px;color:var(--muted);line-height:1.3}
+.tpl .tp{font-size:11px;font-weight:600;color:var(--plum2)}
+.dim{opacity:.38;pointer-events:none;filter:grayscale(.4)}
+
+/* páginas dos miolos prontos */
+.pg{position:absolute;inset:0;padding:22px 14px 26px 24px;display:flex;flex-direction:column;gap:5px;font:500 7.5px/1.2 Montserrat,sans-serif;color:#5b4a62;overflow:hidden}
+.lb .pg{padding:22px 24px 26px 14px}
+.pg:empty{display:none}
+.pg h4{margin:0 0 2px;font:700 11px "Cinzel Decorative",serif;letter-spacing:.03em;color:var(--plum2);display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--gold);padding-bottom:4px;flex:none}
+.pg h4 small{font:500 7px Montserrat,sans-serif;color:#9a8aa0;display:flex;gap:3px;align-items:center;letter-spacing:0}
+.pg .lab{font:700 6.8px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--plum2);margin-top:3px;display:block;flex:none}
+.pg .ln{display:block;height:13px;border-bottom:1px solid var(--line);flex:none}
+.pg .ck{display:flex;align-items:flex-end;gap:5px;height:14px;flex:none}
+.pg .ck u{width:7px;height:7px;border:1px solid var(--plum2);border-radius:2px;margin-bottom:2px;flex:none}
+.pg .ck .ln{flex:1;height:13px}
+.pg .ck span{white-space:nowrap}
+.pg .hr{display:flex;align-items:flex-end;gap:5px;height:13px;flex:none}
+.pg .hr span{width:16px;color:#9a8aa0;font-size:6.5px}
+.pg .hr .ln{flex:1}
+.pg .wk{display:flex;gap:2px}
+.pg .wk span{width:9px;height:9px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:5.5px}
+.pg .bx{flex:1;min-height:0;border:1px solid var(--line);border-radius:4px;padding:4px 6px;overflow:hidden;display:flex;flex-direction:column}
+.pg .bx>b{font:700 7px Montserrat,sans-serif;color:var(--plum2);letter-spacing:.04em}
+.pg .tb{display:grid;flex:none}
+.pg .tb b{background:color-mix(in srgb,var(--plum2) 12%,#fff);border:1px solid var(--line);padding:3px 4px;font-size:6.5px}
+.pg .tb i{display:block;min-height:15px;border:1px solid var(--line);margin:-1px 0 0 -1px;padding:3px 4px;font-style:normal;font-size:6.5px;line-height:1.1}
+.pg .cal{display:grid;grid-template-columns:repeat(7,1fr);flex:none}
+.pg .cal b{text-align:center;padding:2px 0;background:color-mix(in srgb,var(--plum2) 12%,#fff);border:1px solid var(--line);font-size:6.5px}
+.pg .cal i{display:block;height:38px;border:1px solid var(--line);margin:-1px 0 0 -1px}
+.pg .hb{display:grid;flex:none}
+.pg .hb b{text-align:center;font-size:5.5px;border:1px solid var(--line);padding:2px 0;margin:0 0 0 -1px}
+.pg .hb i{display:block;height:17px;border:1px solid var(--line);margin:-1px 0 0 -1px}
+.pg .fd{display:flex;align-items:flex-end;gap:5px;height:18px;flex:none}
+.pg .fd span{font-weight:600;color:var(--plum2);font-size:7px;white-space:nowrap}
+.pg .fd .ln{flex:1}
+.pg .cap{text-align:center;padding:26px 0 14px;flex:none}
+.pg .cap .tt{font:700 21px/1.1 "Cinzel Decorative",serif;color:var(--plum2)}
+.pg .cap .ss{font:22px Parisienne,cursive;color:var(--gold);margin-top:2px}
+
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tpl .th img{width:100%;height:100%;display:block}
+.frame-ctl label{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin-bottom:6px}.frame-ctl input[type=range]{flex:1}
+.secrow{display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:12px;color:var(--muted)}.secrow .field{margin:0;flex:1}.secrow input.field{max-width:76px;flex:none}.secrow button{border:0;background:#f3eaf6;color:var(--plum);width:28px;height:28px;border-radius:50%;flex:none}
+.qty{display:flex;gap:8px;align-items:center}.qty input{width:80px;text-align:center;border:1px solid #eadff0;border-radius:10px;padding:8px;font:inherit}.qty button{width:38px;height:38px;border-radius:50%;border:1px solid #eadff0;background:#fff;color:var(--plum);font-size:18px}
+#kitBox .check{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+/* ferramentas do palco */
+.toolbar{position:absolute;right:16px;bottom:16px;display:flex;gap:8px;z-index:5;cursor:default}
+.toolbar button{width:38px;height:38px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(70,30,70,.2);font-size:17px;color:var(--plum)}
+.toolbar button:hover{background:#f7f1f9}
+.hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font-size:12px;color:var(--muted);background:#ffffffcc;backdrop-filter:blur(4px);padding:8px 16px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.badge{position:absolute;left:18px;top:16px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:#ffffffb8;padding:6px 12px;border-radius:999px;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--plum);color:#fff;padding:11px 18px;border-radius:12px;font-size:12.5px;opacity:0;pointer-events:none;transition:.3s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  body{overflow:auto}
+  .app{display:flex;flex-direction:column;height:auto;min-height:100vh}
+  .stage{order:-1;height:58vh;flex:none}
+  .panel{border-right:0}
+  .panel-scroll{overflow:visible}
+  .hint{white-space:normal;width:86%;text-align:center;bottom:64px}
+}
+/* ---------- catálogo de miolos ---------- */
+.cat[hidden],.cat-view[hidden],.cat section[hidden]{display:none}
+.cat{position:fixed;inset:0;z-index:40;overflow-y:auto;background:#fff;font-size:15px;line-height:1.5}
+.cat h1,.cat h2,.cat h3,.cat p{margin:0}
+.cat button{min-height:44px}
+.cat :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cat-top{background:var(--plum);color:#fff;padding:26px max(20px,calc((100% - 1200px)/2)) 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.cat-top h1{font:700 clamp(25px,4vw,40px)/1.1 "Cinzel Decorative",serif}
+.cat-top p{margin-top:8px;color:#eadcec;font-size:16px}
+.cat-x{border:1px solid currentColor;background:transparent;color:inherit;border-radius:10px;padding:8px 16px;font-size:14px;font-weight:600}
+.cat-nav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.cat-nav button{border:0;border-radius:999px;padding:8px 18px;background:#ffffff1f;color:#fff;font-size:14px;font-weight:600}
+.cat-nav button.on{background:var(--gold);color:#35122f}
+.cat-body{max-width:1240px;margin:auto;padding:8px 20px 60px}
+.cat-body>section{padding-top:28px}
+.cat-body h2{font:700 25px/1.2 Cinzel,serif;color:var(--plum)}
+.cat-body h3{font-size:18px;color:var(--plum);margin:34px 0 10px}
+.cat-p{color:#6b586f;margin-top:6px!important}
+.cat-real{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:16px}
+.mi{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#fbf8fc}
+.mi.on{box-shadow:0 0 0 3px var(--plum2)}
+.mi-pic{border:0;padding:24px 24px 0;display:flex;justify-content:center;height:300px;overflow:hidden}
+.mi-pic img{width:44%;max-width:230px;height:auto;align-self:flex-start;background:#fff;box-shadow:0 8px 22px rgba(60,20,60,.18)}
+.mi-pic img+img{border-left:1px solid #e3d8e6}
+.mi-tx{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.mi-tx h4{margin:0;font-size:19px;line-height:1.25;color:var(--plum)}
+.mi-tx ul{margin:0;padding-left:18px;font-size:14px;color:#54415a;columns:2;column-gap:26px}
+.mi-tx li{break-inside:avoid;margin-bottom:3px}
+.mi-n{font-weight:600;font-size:14px;color:var(--plum2)}
+.mi-bt{display:flex;gap:10px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.mi-bt .btn,.mi-bt .cta{flex:1 1 130px;font-size:14px}
+.mi-var{display:flex;align-items:center;gap:8px;border-top:1px solid var(--ui-line);padding-top:12px;font-size:14px}
+.mi-var img{width:32px;height:45px;object-fit:cover;object-position:top;box-shadow:0 1px 5px rgba(60,20,60,.25)}.mi-var span{flex:1}
+.cat-tbl{overflow-x:auto}
+.cat table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+.cat th,.cat td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--ui-line);vertical-align:top}
+.cat thead th{color:var(--plum);border-bottom:2px solid var(--gold);width:17.5%}
+.cat tbody th{font-weight:600;color:#6b586f}
+.cat-min{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px;margin-top:16px}
+.mn{border:1.5px solid var(--ui-line);background:#fff;border-radius:14px;padding:14px;text-align:center;font-size:14px;color:#6b586f;display:flex;flex-direction:column;align-items:center}
+.mn:hover,.mn.on{border-color:var(--plum2);background:#f8f1fa}
+.mn canvas{width:100%;max-width:170px;height:auto;display:block;margin:0 auto 10px;box-shadow:0 3px 12px rgba(70,30,70,.16)}
+.mn b{display:block;color:var(--plum);font-size:15px}
+.cat-view{position:fixed;inset:0;background:#f4ebf6;display:flex;flex-direction:column}
+.cv-top{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 20px;background:var(--plum);color:#fff}
+.cv-top h2{font-size:18px;color:#fff}.cv-top p{font-size:14px;color:#eadcec}
+.cv-row{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.cv-sp{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:16px;font-size:14px;color:#6b586f}
+.cv-sp>div{display:flex;justify-content:center;align-items:center;flex:1;min-height:0;width:100%;container-type:size}
+.cv-sp img{height:min(100cqh,calc(50cqw/var(--r,.705)));width:auto;background:#fff;box-shadow:0 8px 26px rgba(60,20,60,.2)}
+.cv-foot{display:flex;gap:12px;align-items:center;justify-content:center;padding:12px 20px;background:#fff;flex-wrap:wrap}
+.cv-foot span{min-width:120px;text-align:center;font-size:14px}
+.cv-foot .cta{flex:0 1 220px;font-size:14px}
+@media (max-width:760px){
+  .cat-real{grid-template-columns:minmax(0,1fr)}
+  .cat-top{grid-template-columns:minmax(0,1fr)}.cat-top .cat-x{justify-self:start}
+  .mi-pic{height:230px;padding:18px 14px 0}.mi-tx ul{columns:1}
+  .cat-min{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cv-foot{gap:8px}.cv-foot span{min-width:84px}.cv-foot .cta{flex:1 1 100%}
+  .cv-sp{padding:10px}.cv-sp img{height:min(100cqh,calc(100cqw/var(--r,.705)))}
+  .cv-top{align-items:flex-start}.cv-top h2{font-size:16px;line-height:1.3}
+}
+@media (prefers-reduced-motion:no-preference){.cv-row{scroll-behavior:smooth}}
+.acab{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}
+.acab button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;font:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--ui-line);border-radius:14px;padding:12px 14px;color:var(--plum)}
+.acab b{font-size:14px}.acab em{font-style:normal;font-weight:600;font-size:17px;color:var(--plum2)}.acab small{font-size:12px;line-height:1.45;color:var(--muted)}
+.acab .lx{background:#fdf8ec;border-color:#e6cf95}
+.acab [aria-checked="true"]{border-color:var(--plum2);box-shadow:0 0 0 1.5px var(--plum2);background:#f8f1fa}
+.acab .lx[aria-checked="true"]{border-color:#c9a24d;box-shadow:0 0 0 1.5px #c9a24d;background:#fdf8ec}
+.acab button:focus-visible{outline:3px solid #b99bd9;outline-offset:2px}
+.acab button:disabled{opacity:.6;cursor:default}
+.opt.fixo{cursor:default}
+.auto{border:1.5px solid #e6cf95;background:#fdf8ec;border-radius:14px;padding:12px 14px;margin:12px 0 4px}
+.auto small,.auto b,.auto span{display:block}.auto small{font-size:11.5px;color:var(--muted)}.auto b{font-size:16px;color:var(--plum);margin:2px 0 3px}.auto span{font-size:12px;line-height:1.5;color:var(--ink)}
+.res{margin:0 0 10px}.res div{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:5px 0;font-size:12.5px;border-bottom:1px solid #f3ebf6}
+.res dt{color:var(--muted)}.res dd{margin:0;color:var(--plum);font-weight:600;overflow-wrap:anywhere}
+.qs{font-size:12px;font-weight:600;color:var(--plum2);margin:12px 0 2px}
+.mi-p{font-size:14px;color:var(--plum2)}
+</style>
+<link rel="stylesheet" href="montador-loja.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="panel">
+    <div class="panel-scroll">
+      <div class="brand">
+        <div class="logo">Lotus Bloom</div>
+        <div class="tag">monte o seu caderno</div>
+      </div>
+
+      <div class="stepper" id="stepper">
+        <button data-step="1" class="on"><b>1</b>Tamanho</button>
+        <button data-step="2"><b>2</b>Capa</button>
+        <button data-step="3"><b>3</b>Miolo</button>
+        <button data-step="4"><b>4</b>Acabam.</button>
+        <button data-step="5"><b>5</b>Argolas</button>
+        <button data-step="6"><b>6</b>Orçam.</button>
+      </div>
+
+      <!-- PASSO 1: TAMANHO -->
+      <section class="step on" data-step="1">
+        <h2>Escolha o tamanho</h2>
+        <p class="lead">Do pocket A7 ao Universitário. O caderno ao lado muda de tamanho para você comparar.</p>
+        <div class="sizes" id="sizes"></div>
+        <button class="btn block" id="preset" style="margin-top:14px">Ver modelo de exemplo: agenda A5 de girassóis</button>
+        <p class="note">Tamanhos mostrados em escala ilustrativa. Os valores já incluem capa personalizada e wire-o. O que está “a consultar” a Leh passa no WhatsApp.</p>
+      </section>
+
+<!-- PASSO 2: CAPA -->
+      <section class="step" data-step="2">
+        <h2>Escolha a capa</h2>
+        <p class="lead">Coloque a imagem que você quer na capa. Ela aparece no caderno ao lado e você pode girar, dar zoom e ver de todos os lados.</p>
+
+        <label class="drop st-idle" id="drop">
+          <input type="file" id="file" accept="image/*" hidden>
+          <div class="drop-idle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+            <b>Arraste sua imagem para cá</b>
+            <small>ou clique para escolher do aparelho</small>
+          </div>
+          <div class="drop-busy">
+            <span id="busyTxt">Processando imagem…</span>
+            <div class="bar"><i id="barFill"></i></div>
+          </div>
+          <div class="drop-done">
+            <img id="thumb" alt="">
+            <div><b id="fname"></b><small>Aplicada na capa ✓</small></div>
+          </div>
+        </label>
+        <div class="row">
+          <button class="btn grow" id="sample">Exemplo: lótus</button>
+          <button class="btn grow" id="sample2">Exemplo: girassóis</button>
+          <button class="btn" id="removeImg">Remover</button>
+        </div>
+
+        <span class="lbl">Enquadramento</span>
+        <div class="seg" id="fitSeg">
+          <button data-fit="cover" class="on">Preencher capa</button>
+          <button data-fit="contain">Ajustar inteira</button>
+        </div>
+
+        <span class="lbl">Enquadramento da imagem</span>
+        <div class="frame-ctl">
+          <label>Zoom <input type="range" id="imgZoom" min="100" max="300" value="100"></label>
+          <label>Horizontal <input type="range" id="imgX" min="-100" max="100" value="0"></label>
+          <label>Vertical <input type="range" id="imgY" min="-100" max="100" value="0"></label>
+          <button class="btn block" id="imgReset" type="button">Centralizar imagem</button>
+        </div>
+        <p class="note" id="imgNote"></p>
+
+        <span class="lbl">Nome na capa</span>
+        <input class="field" id="nameIn" maxlength="18" placeholder="Escreva o nome aqui" autocomplete="off">
+        <label class="check" style="margin-top:0"><input type="checkbox" id="iniOn" checked> Mostrar a inicial grande atrás do nome</label>
+        <span class="lbl">Fonte e posição do nome</span>
+        <div class="seg" id="fontSeg" style="flex-wrap:wrap"></div>
+        <div class="seg" id="posSeg" style="margin-top:8px"></div>
+        <div class="swatches" id="nameSw" style="margin-top:10px"></div>
+        <span class="lbl">Tamanho do nome</span>
+        <input type="range" id="nameSize" min="60" max="130" value="100" style="width:100%">
+        <span class="lbl">Frase extra na capa (ano, dedicatória, @perfil)</span>
+        <input class="field" id="extraIn" maxlength="30" placeholder="Ex.: 2027 · @loja" autocomplete="off">
+        <div class="seg" id="extraPos"></div>
+        <div class="seg" id="extraFont" style="flex-wrap:wrap;margin-top:8px"></div>
+        <div class="swatches" id="extraSw" style="margin-top:10px"></div>
+        <span class="lbl">Ícone ou monograma</span>
+        <div class="seg" id="iconSeg" style="flex-wrap:wrap"></div>
+        <div class="seg" id="iconPos" style="margin-top:8px"></div>
+        <span class="lbl">Moldura (vinil adesivo dourado)</span>
+        <div class="seg" id="frameSeg" style="flex-wrap:wrap"></div>
+        <span class="lbl">Textura e acabamento da capa</span>
+        <div class="seg" id="texSeg" style="flex-wrap:wrap"></div>
+        <p class="note" id="texNote"></p>
+        <span class="lbl">Nome na primeira página do miolo</span>
+        <input class="field" id="ownerIn" maxlength="30" placeholder="Em branco = usa o nome da capa" autocomplete="off">
+
+        <span class="lbl">Cor da capa / lombada</span>
+        <div class="swatches" id="coverSw"></div>
+        <label class="check"><input type="checkbox" id="backArt" checked> Repetir a arte na contracapa e no forro interno</label>
+        <span class="lbl">Contracapa com arte própria (opcional)</span>
+        <div class="row"><label class="btn grow" for="backFile" style="text-align:center;cursor:pointer">Escolher imagem</label><input type="file" id="backFile" accept="image/*" hidden><button class="btn" id="backRm" type="button" style="display:none">Remover</button></div>
+        <p class="note" id="backNote"></p>
+        <span class="lbl">Forro interno</span>
+        <div class="seg" id="linSeg"></div>
+        <div id="linBox" style="display:none;margin-top:8px">
+          <div class="swatches" id="linSw"></div>
+          <div class="seg" id="linPat" style="margin-top:8px;flex-wrap:wrap"></div>
+        </div>
+      </section>
+
+      <!-- PASSO 3: MIOLO -->
+      <section class="step" data-step="3">
+        <h2>Monte o miolo</h2>
+        <p class="lead">O caderno abriu para você folhear. Escolha um miolo pronto (agenda, planner, caderneta…) ou monte com páginas livres.</p>
+
+        <button class="cta" id="catOpen" type="button" style="width:100%">Ver o catálogo de miolos</button>
+        <span class="lbl">Escolha rápida</span>
+        <div class="tpls" id="tpls"></div>
+        <p class="note" id="tplNote"></p>
+        <input type="file" id="pdfFile" accept="application/pdf,.pdf" hidden>
+        <button class="btn block" id="pdfChange" type="button" style="display:none">Trocar o PDF do miolo</button>
+
+        <div id="freeBox">
+          <span class="lbl">Tipo de página livre</span>
+          <div class="chips" id="chips"></div>
+          <label class="check"><input type="checkbox" id="allPages" checked> Aplicar em todas as páginas</label>
+        </div>
+
+        <div id="secBox">
+          <label class="check"><input type="checkbox" id="secOn"> Dividir o miolo em seções (misturar tipos de página)</label>
+          <div id="secRows"></div>
+          <button class="btn block" id="secAdd" type="button" style="display:none">+ Adicionar seção</button>
+        </div>
+
+        <div id="dateBox" style="display:none">
+          <span class="lbl">Datas do miolo</span>
+          <div class="seg" id="yearSeg"></div>
+          <select class="field" id="monthSel" style="margin-top:8px" aria-label="Mês de início"></select>
+          <div class="seg" id="wkSeg" style="margin-top:8px">
+            <button data-w="0" class="on">Semana começa no domingo</button>
+            <button data-w="1">Semana começa na segunda</button>
+          </div>
+        </div>
+
+        <div id="paperBox"><span class="lbl">Papel</span>
+        <div class="swatches" id="paperSw"></div></div>
+
+        <span class="lbl">Quantidade de folhas</span>
+        <div class="seg" id="sheetSeg">
+          <button data-sheets="60">60</button>
+          <button data-sheets="80" class="on">80</button>
+          <button data-sheets="100">100</button>
+          <button data-sheets="120">120</button>
+        </div>
+
+        <p class="note" id="sheetNote"></p>
+
+        <span class="lbl">Folhear</span>
+        <div class="pager">
+          <button id="prev" aria-label="Página anterior">‹</button>
+          <div><span id="pgLabel">Capa interna · Página 1</span><small id="pgSub">Abertura 1 de 5</small></div>
+          <button id="next" aria-label="Próxima página">›</button>
+        </div>
+        <p class="lead" style="margin-top:10px">Nas páginas livres, desmarque “aplicar em todas” para mudar só as duas páginas que estão abertas. Também dá para clicar nas páginas no caderno.</p>
+      </section>
+
+
+      <!-- PASSO 4: ACABAMENTOS -->
+      <section class="step" data-step="4">
+        <h2>Acabamentos</h2>
+        <p class="lead">Escolha entre os dois acabamentos. No Essencial você soma só os adicionais que quiser. O Luxo já vem completo.</p>
+
+        <div class="acab" role="radiogroup" aria-label="Acabamento">
+          <button type="button" role="radio" id="acEss" aria-checked="true"><b>Essencial</b><em id="acEssP"></em><small>Preço base do modelo, com adicionais à parte.</small></button>
+          <button type="button" role="radio" id="acLux" class="lx" aria-checked="false"><b><span class="star">✦</span> Luxo</b><em id="acLuxP"></em><small id="acLuxT"></small></button>
+        </div>
+        <span class="lbl" id="acabT">Adicionais avulsos</span>
+        <p class="note" id="acabN" style="margin:0 0 8px"></p>
+
+        <div class="grp">Capa</div>
+        <label class="opt" data-fin="elastic"><input type="checkbox"><div><span class="star">✦</span> Elástico de fechamento<small>Faixa que prende o caderno fechado</small></div><em data-price="elastic"></em></label>
+        <div class="sub"><div class="swatches" data-fin-sw="elastic"></div>
+          <div class="seg" id="elWSeg" style="margin-top:8px"><button data-w="thin">Fino</button><button data-w="med" class="on">Médio</button><button data-w="wide">Largo</button></div></div>
+        <label class="opt" data-fin="magnet"><input type="checkbox"><div><span class="star">✦</span> Fecho magnético<small>Aba que dá a volta na lateral e fecha com ímã (no lugar do elástico)</small></div><em data-price="magnet"></em></label>
+        <div class="sub"><div class="swatches" data-fin-sw="magnet"></div></div>
+        <label class="opt" data-fin="corner"><input type="checkbox"><div><span class="star">✦</span> Cantoneiras metálicas<small>Proteção nos cantos da capa</small></div><em data-price="corner"></em></label>
+        <div class="sub"><div class="swatches" data-fin-sw="corner"></div>
+          <div class="seg" id="cornSeg" style="margin-top:8px"><button data-n="4" class="on">4 cantos</button><button data-n="2">2 cantos (só frente)</button></div></div>
+        <label class="opt" data-fin="round"><input type="checkbox"><div><span class="star">✦</span> Cantos arredondados<small>Capa e folhas com acabamento arredondado</small></div><em data-price="round"></em></label>
+        <label class="opt" data-fin="ribbon"><input type="checkbox"><div><span class="star">✦</span> Fita marcadora<small>Cetim para marcar a página</small></div><em data-price="ribbon"></em></label>
+        <div class="sub"><div class="swatches" data-fin-sw="ribbon"></div></div>
+        <label class="opt" data-fin="ribbon2"><input type="checkbox"><div><span class="star">✦</span> Segunda fita marcadora<small>Outra fita, para marcar dois lugares</small></div><em data-price="ribbon2"></em></label>
+        <div class="sub"><div class="swatches" data-fin-sw="ribbon2"></div></div>
+
+        <div class="grp">Páginas</div>
+        <label class="opt" data-fin="edge"><input type="checkbox"><div><span class="star">✦</span> Borda colorida nas folhas<small>Dourada, prata ou colorida na lateral</small></div><em data-price="edge"></em></label>
+        <div class="sub"><div class="swatches" data-fin-sw="edge"></div></div>
+        <label class="opt" data-fin="paper"><input type="checkbox"><div><span class="star">✦</span> Papel colorido<small>Folhas em lilás, rosa ou menta (aba Miolo mostra o papel)</small></div><em data-price="paper"></em></label>
+        <div class="grp">Vinil dourado e extras</div>
+        <label class="opt" data-fin="foil"><input type="checkbox"><div><span class="star">✦</span> Nome em vinil adesivo dourado<small>Nome em vinil adesivo dourado</small></div><em data-price="foil"></em></label>
+        <div class="sub"><div class="swatches" data-fin-sw="foil"></div></div>
+        <label class="opt" data-fin="frame"><input type="checkbox"><div><span class="star">✦</span> Moldura em vinil adesivo dourado<small>Filete metalizado contornando a capa</small></div><em data-price="frame"></em></label>
+        <div class="sub"><div class="swatches" data-fin-sw="frame"></div></div>
+        <label class="opt" data-fin="pocket"><input type="checkbox"><div><span class="star">✦</span> Bolso interno<small>Na parte interna da capa, para cartões e papéis soltos</small></div><em data-price="pocket"></em></label>
+        <label class="opt" data-fin="pen"><input type="checkbox"><div><span class="star">✦</span> Porta-caneta<small>Alça elástica na lateral do caderno</small></div><em data-price="pen"></em></label>
+        <div class="sub"><div class="swatches" data-fin-sw="pen"></div></div>
+        <label class="opt" data-fin="divider"><input type="checkbox"><div><span class="star">✦</span> Divisórias coloridas com aba<small>Separadores por assunto, com aba na lateral</small></div><em data-price="divider"></em></label>
+        <div class="sub"><div class="seg" id="divNSeg"></div><div class="swatches" data-fin-sw="divider" style="margin-top:8px"></div></div>
+        <label class="opt" data-fin="tassel"><input type="checkbox"><div><span class="star">✦</span> Tassel<small>Franja de seda pendurada na argola</small></div><em data-price="tassel"></em></label>
+        <div class="sub"><div class="swatches" data-fin-sw="tassel"></div></div>
+        <label class="opt" data-fin="charm"><input type="checkbox"><div><span class="star">✦</span> Chaveiro ou pingente<small>Peça metálica pendurada na argola</small></div><em data-price="charm"></em></label>
+        <div class="sub"><div class="seg" id="charmSeg"><button data-s="heart" class="on">Coração</button><button data-s="star">Estrela</button></div><div class="swatches" data-fin-sw="charm" style="margin-top:8px"></div></div>
+        <label class="opt" data-fin="label"><input type="checkbox"><div><span class="star">✦</span> Etiqueta com nome na contracapa<small>Etiqueta com o nome da cliente na parte de trás</small></div><em data-price="label"></em></label>
+      </section>
+
+      <!-- PASSO 5: ARGOLAS -->
+      <section class="step" data-step="5">
+        <h2>Escolha as argolas</h2>
+        <p class="lead">O caderno fechou e virou para o lado da encadernação. Escolha o tipo e a cor.</p>
+
+        <span class="lbl" style="margin-top:4px">Encadernação</span>
+        <div class="seg" id="ringSeg">
+          <button data-ring="wire" class="on">Wire-o · furo retangular</button>
+          <button data-ring="disc">Discos · furo cogumelo</button>
+        </div>
+
+        <div class="auto" aria-live="polite"><small>Tamanho indicado</small><b id="diaT"></b><span id="diaN"></span></div>
+        <span class="lbl">Quantidade de furos</span>
+        <div class="seg" id="holeSeg">
+          <button data-mode="full" class="on">Completa</button>
+          <button data-mode="ends">Só nas pontas</button>
+        </div>
+        <div id="holeNWrap" style="display:none">
+          <span class="lbl">Furos em cima e embaixo</span>
+        <div class="seg" id="holeNSeg"></div>
+        </div>
+        <p class="note" id="holeNote"></p>
+
+        <span class="lbl">Cor</span>
+        <div class="swatches" id="ringSw"></div>
+      </section>
+
+      <!-- PASSO 6: ORÇAMENTO -->
+      <section class="step" data-step="6">
+        <h2>Seu pré-orçamento</h2>
+        <p class="lead">Confira as escolhas e envie para a Leh. O valor final é confirmado por ela antes de fechar o pedido.</p>
+        <div class="quote" id="quote"></div>
+        <span class="lbl">Quantidade de cadernos iguais</span>
+        <div class="qty"><button id="qtyM" type="button" aria-label="Menos">−</button><input id="qtyIn" type="number" min="1" max="500" value="1" aria-label="Quantidade"><button id="qtyP" type="button" aria-label="Mais">+</button></div>
+        <p class="note" id="qtyNote"></p>
+        <span class="lbl">Extras para o kit</span>
+        <div id="kitBox"></div>
+        <span class="lbl">Seus dados</span>
+        <input class="field" id="cName" placeholder="Seu nome" autocomplete="name">
+        <input class="field" id="cPhone" placeholder="Seu WhatsApp (opcional)" inputmode="tel">
+        <textarea class="field" id="cNote" rows="2" placeholder="Observações: dedicatória, prazo desejado…"></textarea>
+        <button class="cta gold" id="enviarLoja" type="button">Enviar pedido ao ateliê</button>
+        <p class="note" id="enviarMsg" role="status"></p>
+        <a class="btn block" id="sendWa" href="#" target="_blank" rel="noopener">Mandar também pelo WhatsApp</a>
+        <button class="btn block" id="shareWa">Compartilhar com as imagens</button>
+        <button class="btn block" id="dlMock">Baixar imagem do caderno (frente e costas)</button>
+        <button class="btn block" id="dlCover">Baixar arte da capa</button>
+        <button class="btn block" id="copyQuote">Copiar resumo</button>
+        <button class="btn block" id="dlSheet">Baixar ficha de produção (para a Leh)</button>
+        <div id="pixBox" style="display:none">
+          <span class="lbl">Pagar o sinal por Pix</span>
+          <p class="note" id="pixAmt"></p>
+          <canvas id="pixQr" width="200" height="200" style="display:block;margin:8px auto;border:1px solid #eadff0;border-radius:10px"></canvas>
+          <textarea class="field" id="pixCode" rows="3" readonly></textarea>
+          <button class="btn block" id="pixCopy" type="button">Copiar Pix copia e cola</button>
+        </div>
+        <span class="lbl">Seu projeto</span>
+        <button class="btn block" id="saveCode" type="button">Copiar código do projeto</button>
+        <button class="btn block" id="loadCode" type="button">Colar um código para carregar</button>
+        <textarea class="field" id="codeIn" rows="3" hidden placeholder="Cole aqui o código do projeto"></textarea>
+        <button class="btn block" id="codeGo" type="button" style="display:none">Carregar este código</button>
+        <button class="btn block" id="lastProj" type="button">Retomar o último caderno (neste navegador)</button>
+        <p class="note">O WhatsApp não anexa imagens por link. Baixe as duas imagens e envie na conversa com a Leh junto com o pré-orçamento.</p>
+      </section>
+    </div>
+
+    <div class="totalbar"><span>Total estimado<small id="tbSub">A5 · 80 folhas</small></span><b id="tbTotal">R$ 0,00</b></div>
+    <div class="foot">
+      <button class="btn" id="back">Voltar</button>
+      <button class="cta" id="forward">Próximo passo →</button>
+    </div>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="badge" id="badge">Protótipo · caderno virtual</div>
+    <div class="sizecap" id="sizecap"></div>
+    <div class="floor"></div>
+    <canvas id="gl"></canvas>
+    <div class="hint" id="hint">Arraste para girar · role para dar zoom</div>
+    <div class="toolbar" id="toolbar">
+      <button id="zout" aria-label="Diminuir">−</button>
+      <button id="zin" aria-label="Aumentar">+</button>
+      <button id="zreset" aria-label="Voltar à vista padrão" title="Vista padrão">⟲</button>
+    </div>
+  </main>
+</div>
+<section class="cat" id="cat" role="dialog" aria-modal="true" aria-labelledby="catT" hidden>
+  <header class="cat-top">
+    <div><h1 id="catT">Catálogo de miolos</h1><p>Veja as páginas por dentro e escolha o recheio do seu caderno.</p></div>
+    <button class="cat-x" id="catClose" type="button">Voltar ao caderno</button>
+    <nav class="cat-nav" id="catNav" aria-label="Filtrar miolos"></nav>
+  </header>
+  <div class="cat-body" id="catBody">
+    <section data-g="agenda"><h2>Agendas 2027</h2><div class="cat-real" id="catReal"></div>
+      <h3>Compare as agendas</h3><div class="cat-tbl"><table id="catTbl"></table></div></section>
+    <section data-g="atende"><h2>Agendamentos 2027</h2><p class="cat-p">Para quem atende com hora marcada.</p><div class="cat-real" id="catAtR"></div>
+      <h3>Compare os agendamentos</h3><div class="cat-tbl"><table id="catTblA"></table></div></section>
+    <section data-g="planner"><h2>Planners</h2><div class="cat-real" id="catPlanR"></div><h3>Planners sem data fixa</h3><p class="cat-p">Modelos montados aqui no site: você escolhe o ano, o mês de início e o dia em que a semana começa.</p><div class="cat-min" id="catPlan"></div></section>
+    <section data-g="livre"><h2>Páginas livres</h2><p class="cat-p">Um tipo só ou vários no mesmo caderno, com 60 a 120 folhas.</p><div class="cat-min" id="catFree"></div></section>
+  </div>
+  <div class="cat-view" id="catView" role="dialog" aria-modal="true" aria-labelledby="cvT" hidden>
+    <div class="cv-top"><div><h2 id="cvT"></h2><p id="cvS"></p></div><button class="cat-x" id="cvClose" type="button">Fechar páginas</button></div>
+    <div class="cv-row" id="cvRow" tabindex="0" aria-label="Páginas do miolo"></div>
+    <div class="cv-foot"><button class="btn" id="cvPrev" type="button">‹ Anterior</button><span id="cvN"></span><button class="btn" id="cvNext" type="button">Próxima ›</button><button class="cta" id="cvUse" type="button">Usar este miolo</button></div>
+  </div>
+</section>
+<div class="toast" id="toast"></div>
+
+<script src="three.min.js"></script>
+<script src="miolos.js"></script>
+<script src="precos.js"></script>
+<script src="app.js"></script>
+<script src="ponte.js"></script>
+</body>
+</html>

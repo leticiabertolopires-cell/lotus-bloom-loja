@@ -1,0 +1,43 @@
+/* Miolos prontos de verdade (vindos dos PDFs da Leh). Para incluir outro: ponha as páginas em miolos/<cod>-NNN.webp e copie um bloco.
+   paginas = páginas do arquivo que aparecem no catálogo; no3d = as 9 páginas do caderno 3D (1 direita, depois 4 pares esquerda/direita). */
+window.MIOLOS={
+  diaria:{cod:'diaria',name:'Agenda 2027 · um dia por página',sub:'Clássica, com horários',total:408,folhas:204,
+    chamada:'Um dia inteiro por página, das 7h às 21h, com três prioridades no topo.',cor:'#dfe7ed',
+    paginas:[1,2,3,4,5,6,7,8,9,10,11,402,403,404,405],no3d:[1,2,3,6,7,8,9,10,11],vitrine:[10,11],
+    tem:['Dados pessoais e emergência','Calendários 2027 e 2028','Planejamento anual','Calendário e financeiro de cada mês','Logins e senhas','Contatos e anotações'],
+    ficha:{dia:'1 página por dia',hora:'Das 7h às 21h',semana:'Segunda',fin:'1 página por mês',extra:'Dados pessoais, planejamento do ano, senhas, contatos',estilo:'Preto e azul-acinzentado'}},
+  dois:{cod:'dois',name:'Agenda 2027 · dois dias por página',sub:'Colorida, essencial',total:227,folhas:114,
+    chamada:'Mais fina e leve: dois dias em cada página e o financeiro do ano logo no começo.',cor:'#fdf3c4',
+    paginas:[1,2,3,26,27,28,29,90,91,210,211],no3d:[1,2,3,26,27,28,29,90,91],vitrine:[28,29],
+    tem:['Página “pertence a”','Financeiro com 2 páginas por mês','Calendário de cada mês','Espaço “importante” em cada dia','Algumas páginas de anotações'],
+    ficha:{dia:'2 dias por página',hora:'Linhas livres',semana:'Domingo',fin:'2 páginas por mês',extra:'Só o essencial',estilo:'Rosa, amarelo e azul-claro'}},
+  doisc:{cod:'doisc',name:'Agenda 2027 · dois dias, completa',sub:'Colorida, com páginas extras',total:238,folhas:119,
+    chamada:'A mesma agenda colorida, com metas, saúde, senhas e um resumo para cada mês.',cor:'#fbe0ee',
+    paginas:[1,2,3,4,5,6,7,8,9,10,11,12,13,24,25,26,27,28,29],no3d:[1,4,5,10,11,12,13,26,27],vitrine:[26,27],
+    tem:['Meus dados e calendários 2027 e 2028','Lista telefônica, logins e senhas','Consultas, dentista e exames','Planejamento, metas e objetivos','Financeiro com gastos fixos','Prioridades e resumo de cada mês'],
+    ficha:{dia:'2 dias por página',hora:'Linhas livres',semana:'Domingo',fin:'1 página por mês, com gastos fixos',extra:'Saúde, metas, senhas, contatos, resumo do mês',estilo:'Rosa, amarelo e azul-claro'}},
+  simples:{cod:'simples',name:'Agenda 2027 · dois dias, simples',sub:'Rosa, direto ao ponto',total:216,folhas:108,
+    chamada:'Começa direto em janeiro: calendário, metas do mês e dois dias por página.',cor:'#fbdcea',
+    paginas:[1,2,3,4,5,18,19,20,21,214,215],no3d:[1,2,3,4,5,18,19,20,21],vitrine:[4,5],
+    tem:['Calendário de cada mês','Aniversários e compromissos','Metas do mês, com “concluído?”','Prioridades e anotações','Linhas livres em cada dia'],
+    ficha:{dia:'2 dias por página',hora:'Linhas livres',semana:'Segunda',fin:'Não tem',extra:'Metas, prioridades e aniversários de cada mês',estilo:'Rosa e preto'}},
+  atend:{cod:'atend',grupo:'atende',name:'Agendamentos 2027 · atendimentos',sub:'Para quem atende com hora marcada',total:414,folhas:207,
+    chamada:'Cliente, procedimento, valor e forma de pagamento em cada horário, com fechamento do dia.',cor:'#fbd5e5',
+    paginas:[1,2,3,4,5,6,7,8,9,16,17,18,19,20,21,412,413],no3d:[1,2,3,8,9,16,17,18,19],vitrine:[20,21],
+    tem:['Dados comerciais e chaves Pix','Metas profissionais e plano de ação','Contatos de clientes e fornecedores','Balanço anual e financeiro mensal','Ações e promoções do mês','Fechamento de caixa por dia'],
+    ficha:{dia:'1 página por dia',hora:'Das 7h às 22h',semana:'Segunda',fin:'Por dia, por mês e balanço anual',extra:'Dados comerciais, metas, contatos, promoções',estilo:'Rosa ou verde'}},
+  plan:{cod:'plan',grupo:'planner',name:'Planner 2027 + caderno',sub:'Semanal, com folhas pautadas no fim',total:299,folhas:150,tam:['A5','B5/Colegial','Universitário'],
+    chamada:'A semana inteira em duas páginas e, depois do planner, um caderno com 105 páginas pautadas.',cor:'#fde0c6',
+    paginas:[1,2,3,4,5,6,7,8,9,10,12,13,14,15,16,17,26,27,28,29,192,193,194,195],no3d:[1,2,3,14,15,16,17,194,195],vitrine:[16,17],
+    tem:['Calendário do mês em página dupla','Semana com hábitos e tarefas','Financeiro com 2 páginas por mês','Resumo de cada mês','Vision board, planos e metas','Meu ano em cores','Revisão e encerramento do ano','Caderno pautado no final']},
+  /* mesma agenda em outra cor: aparece dentro do cartão do miolo indicado em varDe */
+  diariar:{cod:'diariar',varDe:'diaria',corNome:'Rosa, das 7h às 20h',name:'Agenda 2027 · um dia por página, rosa',sub:'Clássica, com horários',total:408,folhas:204,
+    paginas:[1,2,3,6,7,8,9,10,11],no3d:[1,2,3,6,7,8,9,10,11],vitrine:[10,11]},
+  atendv:{cod:'atendv',varDe:'atend',corNome:'Verde',name:'Agendamentos 2027 · atendimentos, verde',sub:'Para quem atende com hora marcada',total:414,folhas:207,
+    paginas:[1,2,3,8,9,16,17,18,19,20,21],no3d:[1,2,3,8,9,16,17,18,19],vitrine:[20,21]}
+,
+"bolso":{"cod":"bolso","name":"Agenda 2027 · dois dias, de bolso","sub":"Tamanho A6, em preto e cinza","total":194,"folhas":97,"medida":"A6","chamada":"A menor de todas: dois dias por página, com um espaço “importante” no rodapé.","cor":"#e6e6e8","paginas":[1,2,3,4,5,6,7,20,21,66,67],"no3d":[1,2,3,4,5,6,7,20,21],"vitrine":[6,7],"tem":["Página “pertence a”","Meus dados","Calendários 2027 e 2028","Espaço “importante” em cada página","Algumas páginas de anotações"],"ficha":{"dia":"2 dias por página","hora":"Linhas livres","semana":"Domingo","fin":"Não tem","extra":"Meus dados e calendários do ano","estilo":"Preto e cinza"}},
+"prof2":{"cod":"prof2","grupo":"atende","name":"Agendamentos 2027 · dois profissionais","sub":"Duas agendas lado a lado","total":410,"folhas":205,"paginas":[1,2,3,4,5,6,7,8,9,38,39,40,41],"no3d":[1,2,3,4,5,6,7,8,9],"vitrine":[8,9],"chamada":"Duas colunas por dia, uma para cada profissional, com cliente, serviço e valor.","cor":"#fdf3c4","tem":["Dados pessoais, bancários e Pix","Calendários 2027 e 2028","Telefones úteis","Calendário e metas de cada mês","Financeiro mensal","Balanço e saldo por dia"],"ficha":{"dia":"1 página por dia, 2 profissionais","hora":"Das 7h às 21h","semana":"Domingo","fin":"Por dia e por mês","extra":"Dados pessoais e bancários, telefones, metas e análise do mês","estilo":"Rosa, amarelo e azul-claro"}},
+"paciente":{"cod":"paciente","grupo":"atende","name":"Agendamentos 2027 · pacientes","sub":"Para clínicas e consultórios","total":410,"folhas":205,"paginas":[1,2,3,4,5,6,7,8,9,38,39,40,41],"no3d":[1,2,3,4,5,6,7,8,9],"vitrine":[8,9],"chamada":"Paciente, procedimento, valor e forma de pagamento em cada horário.","cor":"#dcf1f6","tem":["Dados pessoais, bancários e Pix","Calendários 2027 e 2028","Telefones úteis","Calendário e metas de cada mês","Financeiro mensal","Balanço e saldo por dia"],"ficha":{"dia":"1 página por dia","hora":"Das 7h às 21h","semana":"Domingo","fin":"Por dia e por mês","extra":"Dados pessoais e bancários, telefones, metas e análise do mês","estilo":"Rosa, amarelo e azul-claro"}},
+"cliserv":{"cod":"cliserv","grupo":"atende","name":"Agendamentos 2027 · clientes, neutra","sub":"Clientes e serviços, em cinza","total":410,"folhas":205,"paginas":[1,2,3,4,5,6,7,8,9,38,39,40,41],"no3d":[1,2,3,4,5,6,7,8,9],"vitrine":[8,9],"chamada":"Cliente, serviço, valor e forma de pagamento, num visual discreto que combina com qualquer capa.","cor":"#e9e9e7","tem":["Dados pessoais, bancários e Pix","Calendários 2027 e 2028","Telefones úteis","Calendário e metas de cada mês","Financeiro mensal","Balanço e saldo por dia"],"ficha":{"dia":"1 página por dia","hora":"Das 7h às 21h","semana":"Domingo","fin":"Por dia e por mês","extra":"Dados pessoais e bancários, telefones, metas e análise do mês","estilo":"Cinza"}}
+};
